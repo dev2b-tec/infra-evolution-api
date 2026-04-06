@@ -1,0 +1,303 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-04-01",
+  "__export_source": "insomnia",
+  "resources": [
+    {
+      "_id": "wrk_evolution_dev2b",
+      "_type": "workspace",
+      "name": "Evolution API — DEV2B",
+      "description": "Collection completa da Evolution API v2 em api.dev2b.tec.br"
+    },
+    {
+      "_id": "env_evolution_base",
+      "_type": "environment",
+      "parentId": "wrk_evolution_dev2b",
+      "name": "DEV2B Production",
+      "data": {
+        "base_url": "https://api.dev2b.tec.br",
+        "api_key": "SUA_EVOLUTION_API_KEY",
+        "instance": "minha-instancia"
+      }
+    },
+    {
+      "_id": "fld_instances",
+      "_type": "request_group",
+      "parentId": "wrk_evolution_dev2b",
+      "name": "Instâncias"
+    },
+    {
+      "_id": "req_instance_create",
+      "_type": "request",
+      "parentId": "fld_instances",
+      "name": "Criar instância",
+      "method": "POST",
+      "url": "{{ _.base_url }}/instance/create",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"instanceName\": \"{{ _.instance }}\",\n  \"integration\": \"WHATSAPP-BAILEYS\",\n  \"qrcode\": true,\n  \"reject_call\": false,\n  \"msg_call\": \"\",\n  \"groupsIgnore\": false,\n  \"alwaysOnline\": false,\n  \"readMessages\": false,\n  \"readStatus\": false,\n  \"syncFullHistory\": false\n}"
+      }
+    },
+    {
+      "_id": "req_instance_fetch",
+      "_type": "request",
+      "parentId": "fld_instances",
+      "name": "Listar instâncias",
+      "method": "GET",
+      "url": "{{ _.base_url }}/instance/fetchInstances",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" }
+      ]
+    },
+    {
+      "_id": "req_instance_connect",
+      "_type": "request",
+      "parentId": "fld_instances",
+      "name": "Conectar (obter QR Code)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/instance/connect/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" }
+      ]
+    },
+    {
+      "_id": "req_instance_state",
+      "_type": "request",
+      "parentId": "fld_instances",
+      "name": "Estado da conexão",
+      "method": "GET",
+      "url": "{{ _.base_url }}/instance/connectionState/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" }
+      ]
+    },
+    {
+      "_id": "req_instance_logout",
+      "_type": "request",
+      "parentId": "fld_instances",
+      "name": "Desconectar instância",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/instance/logout/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" }
+      ]
+    },
+    {
+      "_id": "req_instance_delete",
+      "_type": "request",
+      "parentId": "fld_instances",
+      "name": "Deletar instância",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/instance/delete/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" }
+      ]
+    },
+    {
+      "_id": "fld_messages",
+      "_type": "request_group",
+      "parentId": "wrk_evolution_dev2b",
+      "name": "Mensagens"
+    },
+    {
+      "_id": "req_send_text",
+      "_type": "request",
+      "parentId": "fld_messages",
+      "name": "Enviar texto",
+      "method": "POST",
+      "url": "{{ _.base_url }}/message/sendText/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"number\": \"5511999999999\",\n  \"text\": \"Olá! Esta é uma mensagem de teste.\"\n}"
+      }
+    },
+    {
+      "_id": "req_send_media",
+      "_type": "request",
+      "parentId": "fld_messages",
+      "name": "Enviar mídia (imagem/vídeo/doc)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/message/sendMedia/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"number\": \"5511999999999\",\n  \"mediatype\": \"image\",\n  \"mimetype\": \"image/jpeg\",\n  \"caption\": \"Legenda da imagem\",\n  \"media\": \"https://exemplo.com/imagem.jpg\",\n  \"fileName\": \"imagem.jpg\"\n}"
+      }
+    },
+    {
+      "_id": "req_send_audio",
+      "_type": "request",
+      "parentId": "fld_messages",
+      "name": "Enviar áudio",
+      "method": "POST",
+      "url": "{{ _.base_url }}/message/sendAudio/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"number\": \"5511999999999\",\n  \"audio\": \"https://exemplo.com/audio.mp3\"\n}"
+      }
+    },
+    {
+      "_id": "req_send_buttons",
+      "_type": "request",
+      "parentId": "fld_messages",
+      "name": "Enviar botões",
+      "method": "POST",
+      "url": "{{ _.base_url }}/message/sendButtons/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"number\": \"5511999999999\",\n  \"title\": \"Título\",\n  \"description\": \"Descrição da mensagem\",\n  \"footer\": \"Footer\",\n  \"buttons\": [\n    { \"type\": \"reply\", \"displayText\": \"Opção 1\", \"id\": \"opcao_1\" },\n    { \"type\": \"reply\", \"displayText\": \"Opção 2\", \"id\": \"opcao_2\" }\n  ]\n}"
+      }
+    },
+    {
+      "_id": "req_find_messages",
+      "_type": "request",
+      "parentId": "fld_messages",
+      "name": "Buscar mensagens",
+      "method": "POST",
+      "url": "{{ _.base_url }}/chat/findMessages/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"where\": {\n    \"key\": {\n      \"remoteJid\": \"5511999999999@s.whatsapp.net\"\n    }\n  },\n  \"limit\": 20\n}"
+      }
+    },
+    {
+      "_id": "fld_chats",
+      "_type": "request_group",
+      "parentId": "wrk_evolution_dev2b",
+      "name": "Chats e Contatos"
+    },
+    {
+      "_id": "req_find_chats",
+      "_type": "request",
+      "parentId": "fld_chats",
+      "name": "Listar conversas",
+      "method": "GET",
+      "url": "{{ _.base_url }}/chat/findChats/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" }
+      ]
+    },
+    {
+      "_id": "req_find_contacts",
+      "_type": "request",
+      "parentId": "fld_chats",
+      "name": "Listar contatos",
+      "method": "POST",
+      "url": "{{ _.base_url }}/chat/findContacts/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"where\": {}\n}"
+      }
+    },
+    {
+      "_id": "req_check_number",
+      "_type": "request",
+      "parentId": "fld_chats",
+      "name": "Verificar se número existe no WhatsApp",
+      "method": "POST",
+      "url": "{{ _.base_url }}/chat/whatsappNumbers/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"numbers\": [\"5511999999999\"]\n}"
+      }
+    },
+    {
+      "_id": "fld_webhook",
+      "_type": "request_group",
+      "parentId": "wrk_evolution_dev2b",
+      "name": "Webhook"
+    },
+    {
+      "_id": "req_webhook_set",
+      "_type": "request",
+      "parentId": "fld_webhook",
+      "name": "Configurar webhook",
+      "method": "POST",
+      "url": "{{ _.base_url }}/webhook/set/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"url\": \"https://meu-backend.dev2b.tec.br/webhook/whatsapp\",\n  \"enabled\": true,\n  \"webhookByEvents\": false,\n  \"webhookBase64\": false,\n  \"events\": [\n    \"MESSAGES_UPSERT\",\n    \"MESSAGES_UPDATE\",\n    \"CONNECTION_UPDATE\",\n    \"CONTACTS_UPSERT\"\n  ]\n}"
+      }
+    },
+    {
+      "_id": "req_webhook_find",
+      "_type": "request",
+      "parentId": "fld_webhook",
+      "name": "Consultar webhook",
+      "method": "GET",
+      "url": "{{ _.base_url }}/webhook/find/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" }
+      ]
+    },
+    {
+      "_id": "fld_groups",
+      "_type": "request_group",
+      "parentId": "wrk_evolution_dev2b",
+      "name": "Grupos"
+    },
+    {
+      "_id": "req_group_create",
+      "_type": "request",
+      "parentId": "fld_groups",
+      "name": "Criar grupo",
+      "method": "POST",
+      "url": "{{ _.base_url }}/group/create/{{ _.instance }}",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"subject\": \"Nome do Grupo\",\n  \"participants\": [\"5511999999999\"]\n}"
+      }
+    },
+    {
+      "_id": "req_group_fetch",
+      "_type": "request",
+      "parentId": "fld_groups",
+      "name": "Listar grupos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/group/fetchAllGroups/{{ _.instance }}?getParticipants=false",
+      "headers": [
+        { "name": "apikey", "value": "{{ _.api_key }}" }
+      ]
+    }
+  ]
+}

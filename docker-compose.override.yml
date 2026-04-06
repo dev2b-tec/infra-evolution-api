@@ -1,0 +1,26 @@
+services:
+  evolution-api:
+    ports:
+      - "8085:8080"
+    environment:
+      SERVER_URL: http://localhost:8080
+      AUTHENTICATION_API_KEY: dev2b-local-key
+
+      # PostgreSQL local
+      DATABASE_CONNECTION_URI: postgresql://postgres:postgres_pass@postgres:5432/evolution
+
+      # RabbitMQ local
+      RABBITMQ_URI: amqp://admin:admin@rabbitmq:5672
+      RABBITMQ_ENABLED: "true"
+
+      # Redis local (sem senha)
+      CACHE_REDIS_URI: redis://redis:6379/1
+      CACHE_REDIS_ENABLED: "true"
+
+networks:
+  db-net:
+    external: true
+  infra-net:
+    external: true
+  proxy:
+    external: true

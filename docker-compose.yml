@@ -1,0 +1,72 @@
+services:
+  evolution-api:
+    image: evoapicloud/evolution-api:v2.3.7
+    container_name: evolution-api
+    restart: unless-stopped
+    volumes:
+      - evolution_instances:/evolution/instances
+    expose:
+      - "8080"
+    networks:
+      - db-net
+      - infra-net
+      - proxy
+    env_file:
+      - path: .env.app
+        required: false
+    environment:
+      # Servidor
+      SERVER_URL: https://api.dev2b.tec.br
+      SERVER_PORT: 8080
+
+      # Autenticação — valor vem do env_file (.env.app)
+      # AUTHENTICATION_API_KEY: definido via APP_ENV
+
+      # PostgreSQL — valor vem do env_file (.env.app)
+      DATABASE_PROVIDER: postgresql
+      # DATABASE_CONNECTION_URI: definido via APP_ENV
+      DATABASE_CONNECTION_CLIENT_NAME: evolution-api
+      DATABASE_SAVE_DATA_INSTANCE: "true"
+      DATABASE_SAVE_DATA_NEW_MESSAGE: "true"
+      DATABASE_SAVE_MESSAGE_UPDATE: "true"
+      DATABASE_SAVE_DATA_CONTACTS: "true"
+      DATABASE_SAVE_DATA_CHATS: "true"
+      DATABASE_SAVE_DATA_LABELS: "true"
+      DATABASE_SAVE_DATA_HISTORIC: "true"
+      DATABASE_DELETE_MESSAGE: "false"
+
+      # RabbitMQ — RABBITMQ_URI vem do env_file (.env.app)
+      RABBITMQ_ENABLED: "true"
+      # RABBITMQ_URI: definido via APP_ENV
+      RABBITMQ_EXCHANGE_NAME: evolution
+      RABBITMQ_GLOBAL_ENABLED: "true"
+      RABBITMQ_PREFIX_KEY: evolution_v2
+
+      # Redis — CACHE_REDIS_URI vem do env_file (.env.app)
+      CACHE_REDIS_ENABLED: "true"
+      # CACHE_REDIS_URI: definido via APP_ENV
+      CACHE_REDIS_TTL: "604800"
+      CACHE_REDIS_PREFIX_KEY: evolution_v2
+      CACHE_REDIS_SAVE_INSTANCES: "true"
+      CACHE_LOCAL_ENABLED: "false"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.evolution-api.rule=Host(`api.dev2b.tec.br`)"
+      - "traefik.http.routers.evolution-api.entrypoints=websecure"
+      - "traefik.http.routers.evolution-api.tls=true"
+      - "traefik.http.routers.evolution-api.tls.certresolver=letsencrypt"
+      - "traefik.http.services.evolution-api.loadbalancer.server.port=8080"
+
+volumes:
+  evolution_instances:
+
+networks:
+  db-net:
+    external: true
+    name: db-net
+  infra-net:
+    external: true
+    name: infra-net
+  proxy:
+    external: true
+    name: proxy
